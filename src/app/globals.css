@@ -1,0 +1,278 @@
+/* globals.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Selection */
+::selection {
+  background: hsl(var(--primary) / 0.2);
+  color: hsl(var(--foreground));
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Theme Variables */
+@layer base {
+  :root {
+    /* Light Mode - Tons suaves de verde */
+    --background: 150 20% 98%;           /* Verde muito claro, quase branco */
+    --foreground: 160 50% 12%;           /* Verde escuro para texto */
+
+    --card: 150 15% 99%;                 /* Cards com leve tom verde */
+    --card-foreground: 160 50% 12%;
+
+    --popover: 150 20% 99%;
+    --popover-foreground: 160 50% 12%;
+
+    --primary: 160 84% 39%;              /* Verde esmeralda vibrante - #10b981 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 30% 95%;            /* Verde muito claro para secondary */
+    --secondary-foreground: 160 50% 12%;
+
+    --muted: 150 25% 96%;                /* Background sutil */
+    --muted-foreground: 160 20% 40%;
+
+    --accent: 165 70% 45%;               /* Verde-água/teal para acentos */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 150 20% 90%;               /* Bordas suaves em verde claro */
+    --input: 150 20% 92%;
+    --ring: 160 84% 39%;                 /* Anel de foco em verde esmeralda */
+
+    --radius: 0.75rem;
+
+    /* Chart colors - paleta verde */
+    --chart-1: 160 84% 39%;              /* Esmeralda */
+    --chart-2: 165 70% 45%;              /* Teal */
+    --chart-3: 140 70% 50%;              /* Verde primavera */
+    --chart-4: 155 60% 55%;              /* Verde-água claro */
+    --chart-5: 145 80% 40%;              /* Verde floresta */
+  }
+
+  .dark {
+    /* Dark Mode - Verde esmeralda com profundidade */
+    --background: 160 30% 6%;            /* Fundo escuro com tom verde */
+    --foreground: 150 20% 96%;           /* Texto claro */
+
+    --card: 160 25% 8%;                  /* Cards levemente mais claros */
+    --card-foreground: 150 20% 96%;
+
+    --popover: 160 30% 7%;
+    --popover-foreground: 150 20% 96%;
+
+    --primary: 160 84% 50%;              /* Verde esmeralda brilhante */
+    --primary-foreground: 160 30% 10%;
+
+    --secondary: 160 20% 15%;            /* Verde escuro para secondary */
+    --secondary-foreground: 150 20% 96%;
+
+    --muted: 160 20% 12%;                /* Background sutil */
+    --muted-foreground: 150 15% 60%;
+
+    --accent: 165 70% 50%;               /* Teal vibrante */
+    --accent-foreground: 160 30% 10%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 160 20% 18%;               /* Bordas sutis */
+    --input: 160 20% 16%;
+    --ring: 160 84% 50%;
+
+    --radius: 0.75rem;
+
+    /* Chart colors - paleta verde dark */
+    --chart-1: 160 84% 50%;              /* Esmeralda brilhante */
+    --chart-2: 165 70% 55%;              /* Teal vibrante */
+    --chart-3: 140 75% 55%;              /* Verde primavera */
+    --chart-4: 155 65% 60%;              /* Verde-água */
+    --chart-5: 145 80% 45%;              /* Verde floresta */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  h1 {
+    @apply text-4xl lg:text-5xl;
+  }
+
+  h2 {
+    @apply text-3xl lg:text-4xl;
+  }
+
+  h3 {
+    @apply text-2xl lg:text-3xl;
+  }
+
+  h4 {
+    @apply text-xl lg:text-2xl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  }
+
+  .gradient-card {
+    background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--muted)) 100%);
+  }
+
+  /* Glass effect */
+  .glass {
+    background: hsl(var(--background) / 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-card {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  /* Shadows */
+  .shadow-emerald {
+    box-shadow: 0 4px 14px 0 hsl(var(--primary) / 0.15);
+  }
+
+  .shadow-emerald-lg {
+    box-shadow: 0 8px 24px 0 hsl(var(--primary) / 0.2);
+  }
+
+  /* Transitions */
+  .transition-base {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Focus ring */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
+
+/* Component specific styles */
+@layer components {
+  .btn-emerald {
+    @apply bg-gradient-to-r from-emerald-500 to-teal-500 text-white hover:from-emerald-600 hover:to-teal-600 shadow-emerald transition-all duration-200 hover:shadow-emerald-lg;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-lg hover:scale-[1.01] hover:border-primary/20;
+  }
+
+  .badge-emerald {
+    @apply bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20;
+  }
+
+  .input-emerald {
+    @apply border-input bg-background hover:border-primary/50 focus:border-primary focus:ring-primary/20;
+  }
+}
